@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1">
+<title>Rotas Açaí Mais Sabor</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6E003C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rotas Açaí">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --navy:#6E003C;
+    --blue:#A0145A;
+    --yellow:#E63282;
+    --gold:#F3C828;
+    --bg:#FBF3F7;
+    --ink:#2B0A18;
+    --muted:#8A5D71;
+    --line:#F0D9E4;
+    --green:#1F9D55;
+    --red:#D64545;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    overscroll-behavior-y:contain;
+  }
+  h1,h2,.display{font-family:'Space Grotesk',system-ui,sans-serif;}
+
+  .app{min-height:100vh;display:flex;flex-direction:column;}
+
+  /* ── Top bar ─────────────────────────────── */
+  .topbar{
+    background:var(--navy);
+    padding:calc(14px + env(safe-area-inset-top)) 20px 14px;
+    position:sticky;top:0;z-index:20;
+    box-shadow:0 1px 0 rgba(255,255,255,0.06);
+  }
+  .topbar-inner{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px;}
+  .app-icon{width:38px;height:38px;border-radius:11px;display:block;flex-shrink:0;}
+  .app-title{color:#FFF;font-weight:700;font-size:17px;letter-spacing:-0.01em;}
+  .app-sub{color:#93A4C0;font-size:12px;margin-top:1px;}
+
+  /* ── Install banner ──────────────────────── */
+  .install-banner{
+    max-width:520px;margin:12px auto 0;padding:0 20px;
+  }
+  .install-card{
+    background:var(--white);border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px;display:flex;align-items:center;gap:12px;
+    box-shadow:0 1px 2px rgba(11,37,69,0.05);
+  }
+  .install-card .txt{flex:1;font-size:12.5px;color:var(--muted);line-height:1.4;}
+  .install-card .txt strong{color:var(--ink);}
+  .install-btn{
+    background:var(--yellow);color:var(--navy);border:none;border-radius:10px;
+    padding:9px 14px;font-weight:700;font-size:12.5px;cursor:pointer;font-family:inherit;
+    white-space:nowrap;
+  }
+  .install-dismiss{
+    background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;
+    padding:2px 4px;line-height:1;flex-shrink:0;
+  }
+
+  /* ── Content ──────────────────────────────── */
+  .content{
+    flex:1;max-width:520px;width:100%;margin:0 auto;
+    padding:16px 20px 24px;display:flex;flex-direction:column;gap:14px;
+  }
+
+  .card{
+    background:var(--white);border-radius:16px;border:1px solid var(--line);
+    padding:18px;box-shadow:0 1px 3px rgba(11,37,69,0.04);
+  }
+  .section-label{
+    font-size:11px;font-weight:700;color:var(--muted);
+    text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .hint{font-size:12.5px;color:var(--muted);margin:-4px 0 12px;line-height:1.45;}
+  .hint strong{color:var(--ink);}
+  .store-address{
+    font-size:14px;color:var(--ink);font-weight:600;
+    background:#FAFBFC;border:1.5px solid var(--line);border-radius:12px;
+    padding:13px 14px;
+  }
+
+  input[type="text"]{
+    width:100%;border:1.5px solid var(--line);border-radius:12px;
+    padding:13px 14px;font-size:14px;color:var(--ink);background:#FAFBFC;
+    font-family:inherit;transition:border-color .15s, box-shadow .15s;
+  }
+  input[type="text"]:focus{outline:none;border-color:var(--yellow);box-shadow:0 0 0 3px rgba(230,50,130,0.22);background:#FFF;}
+
+  .delivery-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  .delivery-num{
+    width:28px;height:28px;border-radius:50%;background:var(--navy);color:#FFF;
+    font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .delivery-row:first-child .delivery-num{background:var(--gold);color:var(--navy);}
+  .btn-remove{
+    width:28px;height:28px;border:none;background:none;cursor:pointer;color:#B9C3D1;
+    font-size:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;
+  }
+  .btn-remove:hover{color:var(--red);background:#FDF0F0;}
+  .btn-add{
+    background:none;border:none;cursor:pointer;color:var(--blue);font-weight:600;font-size:13px;
+    display:flex;align-items:center;gap:6px;padding:8px 0 0;font-family:inherit;
+  }
+  .btn-add-icon{
+    width:22px;height:22px;background:#E6EEFA;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;font-size:16px;color:var(--blue);
+  }
+
+  .error{
+    background:#FDF0F0;border:1px solid #F5CCCC;border-radius:14px;
+    padding:12px 16px;color:var(--red);font-size:13px;
+  }
+
+  /* ── Bottom action bar (feel like a native app) ─ */
+  .bottom-bar{
+    position:sticky;bottom:0;left:0;right:0;
+    background:linear-gradient(180deg, rgba(242,244,247,0) 0%, var(--bg) 30%);
+    padding:14px 20px calc(16px + env(safe-area-inset-bottom));
+    z-index:15;
+  }
+  .bottom-bar-inner{max-width:520px;margin:0 auto;}
+  .btn-calc{
+    width:100%;background:var(--navy);color:#FFF;border:none;border-radius:16px;
+    padding:16px;font-weight:700;font-size:14.5px;cursor:pointer;font-family:inherit;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    box-shadow:0 4px 14px rgba(11,37,69,0.25);
+    transition:transform .1s, background .15s;
+  }
+  .btn-calc:active:not(:disabled){transform:scale(0.98);}
+  .btn-calc:disabled{background:#6B7A90;cursor:not-allowed;box-shadow:none;}
+  .spinner{width:16px;height:16px;border:2px solid #FFF;border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* ── Result: route line (transit-map style) ──── */
+  .result-card{
+    background:var(--white);border-radius:16px;border:1px solid var(--line);
+    overflow:hidden;box-shadow:0 1px 3px rgba(11,37,69,0.04);
+    animation:fadeUp .35s ease;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .result-header{background:var(--navy);padding:16px 18px;}
+  .result-title{color:var(--gold);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:0.07em;}
+  .result-dist{color:#FFF;font-size:15px;margin-top:4px;font-weight:600;}
+  .result-dist span{color:#93A4C0;font-weight:400;}
+
+  .route-line{padding:20px 18px 6px;}
+  .stop{display:flex;gap:14px;}
+  .stop-rail{display:flex;flex-direction:column;align-items:center;flex-shrink:0;}
+  .stop-dot{
+    width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--navy);
+    font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .stop-dot.terminus{background:var(--yellow);color:#FFF;font-size:15px;}
+  .stop-track{width:3px;flex:1;background:var(--gold);margin:3px 0;min-height:24px;border-radius:2px;}
+  .stop-body{padding-bottom:20px;padding-top:5px;flex:1;}
+  .stop-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;}
+  .stop-dist{color:var(--green);font-weight:600;margin-left:6px;text-transform:none;}
+  .stop-address{font-size:13.5px;color:var(--ink);margin-top:2px;line-height:1.35;}
+
+  .btn-maps{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--gold);color:var(--navy);border-radius:13px;
+    padding:14px;font-weight:700;font-size:14px;text-decoration:none;
+    margin:6px 18px 18px;transition:transform .1s;
+  }
+  .btn-maps:active{transform:scale(0.98);}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <img class="app-icon" src="icon-192.png" alt="">
+      <div>
+        <div class="app-title">Rotas Açaí Mais Sabor</div>
+        <div class="app-sub">Rota ideal, da primeira entrega até de volta para a loja.</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="install-banner" id="installBanner"></div>
+
+  <main class="content" id="main"></main>
+
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <button class="btn-calc" id="btnCalc"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ══════════════════════════════════════════════
+  // Instalação como app (Adicionar à tela de início)
+  // ══════════════════════════════════════════════
+  let deferredPrompt = null;
+  let installDismissed = false;
+
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+    || window.navigator.standalone === true;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    renderInstallBanner();
+  });
+
+  function renderInstallBanner() {
+    const el = document.getElementById('installBanner');
+    if (!el) return;
+    if (isStandalone || installDismissed) { el.innerHTML = ''; return; }
+
+    if (deferredPrompt) {
+      el.innerHTML = `
+        <div class="install-card">
+          <div class="txt"><strong>Instale o app</strong><br>Acesse com um toque, direto da tela de início.</div>
+          <button class="install-btn" id="btnInstall">Instalar</button>
+          <button class="install-dismiss" id="btnDismiss">×</button>
+        </div>`;
+      document.getElementById('btnInstall').onclick = async () => {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        renderInstallBanner();
+      };
+      document.getElementById('btnDismiss').onclick = () => { installDismissed = true; renderInstallBanner(); };
+    } else if (isIOS) {
+      el.innerHTML = `
+        <div class="install-card">
+          <div class="txt"><strong>Instale o app</strong><br>Toque em Compartilhar ⬆️ e depois em "Adicionar à Tela de Início".</div>
+          <button class="install-dismiss" id="btnDismiss">×</button>
+        </div>`;
+      document.getElementById('btnDismiss').onclick = () => { installDismissed = true; renderInstallBanner(); };
+    } else {
+      el.innerHTML = '';
+    }
+  }
+
+  // ══════════════════════════════════════════════
+  // Lógica de rota
+  // ══════════════════════════════════════════════
+  function haversine(lat1, lon1, lat2, lon2) {
+    const R = 6371, toRad = x => x * Math.PI / 180;
+    const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
+    const a = Math.sin(dLat/2)**2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon/2)**2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  }
+
+  // Primeira entrega digitada é sempre a 1ª parada; as demais seguem
+  // por proximidade a partir dela, retornando à loja no final.
+  function routeWithFixedFirstStop(storeGeo, points) {
+    const [firstPoint, ...restPoints] = points;
+    const distStoreToFirst = haversine(storeGeo.lat, storeGeo.lon, firstPoint.lat, firstPoint.lon);
+
+    const visited = new Set(), chained = [];
+    let cur = firstPoint;
+    while (visited.size < restPoints.length) {
+      let bestIdx = -1, bestDist = Infinity;
+      restPoints.forEach((p, i) => {
+        if (visited.has(i)) return;
+        const d = haversine(cur.lat, cur.lon, p.lat, p.lon);
+        if (d < bestDist) { bestDist = d; bestIdx = i; }
+      });
+      if (bestIdx === -1) break;
+      visited.add(bestIdx);
+      chained.push({ ...restPoints[bestIdx], distFromPrev: bestDist });
+      cur = restPoints[bestIdx];
+    }
+
+    const distBack = haversine(cur.lat, cur.lon, storeGeo.lat, storeGeo.lon);
+    const route = [{ ...firstPoint, distFromPrev: distStoreToFirst }, ...chained];
+    const totalDist = route.reduce((s, p) => s + p.distFromPrev, 0) + distBack;
+    return { route, distBack, totalDist };
+  }
+
+  const fmt = km => km < 1 ? `${(km*1000).toFixed(0)} m` : `${km.toFixed(1)} km`;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const esc = s => (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+  async function geocode(address) {
+    const q = encodeURIComponent(address + ' Brasil');
+    const url = `https://nominatim.openstreetmap.org/search?format=json&q=${q}&limit=1&countrycodes=br&addressdetails=1&accept-language=pt-BR`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Erro de rede');
+    const data = await res.json();
+    if (!data.length) return null;
+    const a = data[0].address || {};
+    const city = a.city || a.town || a.municipality || a.village || a.county || '';
+    return { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon), city };
+  }
+
+  // ══════════════════════════════════════════════
+  // Estado
+  // ══════════════════════════════════════════════
+  const STORE_ADDRESS = "Rua Pernambuco, 3507, Votuporanga, SP.";
+  const STORE_CITY = "Votuporanga, SP";
+
+  let deliveries   = [{ id: 1, address: '' }, { id: 2, address: '' }];
+  let nextId       = 3;
+  let result       = null;
+  let error        = '';
+  let loading      = false;
+  let progress     = '';
+
+  function render() {
+    document.getElementById('main').innerHTML = `
+      <div class="card">
+        <div class="section-label">📍 Saindo de</div>
+        <div class="store-address">${esc(STORE_ADDRESS)}</div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">🚚 Endereços de entrega</div>
+        <div class="hint">A <strong>Entrega 1</strong> é sempre a primeira parada. As demais seguem pela mais próxima a partir dela. Digite só rua e número.</div>
+        <div id="deliveriesList">
+          ${deliveries.map((d, i) => `
+            <div class="delivery-row">
+              <div class="delivery-num">${i+1}</div>
+              <input type="text" data-id="${d.id}" placeholder="Ex: Rua das Flores, 123" value="${esc(d.address)}" />
+              ${deliveries.length > 1 ? `<button class="btn-remove" data-remove="${d.id}">×</button>` : ''}
+            </div>
+          `).join('')}
+        </div>
+        <button class="btn-add" id="btnAdd"><span class="btn-add-icon">+</span> Adicionar entrega</button>
+      </div>
+
+      ${error ? `<div class="error">⚠️ ${esc(error)}</div>` : ''}
+
+      ${result ? renderResult() : ''}
+    `;
+    renderButton();
+    bindEvents();
+  }
+
+  function renderButton() {
+    const btn = document.getElementById('btnCalc');
+    btn.disabled = loading;
+    btn.innerHTML = loading
+      ? `<div class="spinner"></div> ${esc(progress)}`
+      : 'Calcular rota ideal →';
+  }
+
+  function renderResult() {
+    const stops = [
+      stopHtml('🏬', 'Partida — sua loja', result.storeAddress, null, true, true),
+      ...result.route.map((p, i) => stopHtml(i+1, p.label, p.address, p.distFromPrev, true, false)),
+      stopHtml('🏬', 'Retorno — sua loja', result.storeAddress, result.distBack, false, true)
+    ].join('');
+
+    return `
+      <div class="result-card">
+        <div class="result-header">
+          <div class="result-title">✓ Rota calculada</div>
+          <div class="result-dist">${fmt(result.totalDist)} <span>no total</span></div>
+        </div>
+        <div class="route-line">${stops}</div>
+        <a class="btn-maps" href="${result.mapsUrl}" target="_blank">🗺️ Abrir no Google Maps</a>
+      </div>`;
+  }
+
+  function stopHtml(badge, label, address, dist, hasTrack, isTerminus) {
+    return `
+      <div class="stop">
+        <div class="stop-rail">
+          <div class="stop-dot ${isTerminus ? 'terminus' : ''}">${badge}</div>
+          ${hasTrack ? '<div class="stop-track"></div>' : ''}
+        </div>
+        <div class="stop-body">
+          <div class="stop-label">${esc(label)}
+            ${dist != null ? `<span class="stop-dist">~${fmt(dist)}</span>` : ''}
+          </div>
+          <div class="stop-address">${esc(address)}</div>
+        </div>
+      </div>`;
+  }
+
+  function bindEvents() {
+    document.getElementById('btnAdd')?.addEventListener('click', () => {
+      deliveries.push({ id: nextId++, address: '' });
+      render();
+    });
+    document.querySelectorAll('[data-id]').forEach(el => {
+      el.addEventListener('input', e => {
+        const id = parseInt(e.target.dataset.id);
+        deliveries = deliveries.map(d => d.id === id ? { ...d, address: e.target.value } : d);
+      });
+    });
+    document.querySelectorAll('[data-remove]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = parseInt(btn.dataset.remove);
+        deliveries = deliveries.filter(d => d.id !== id);
+        render();
+      });
+    });
+  }
+
+  document.getElementById('btnCalc').addEventListener('click', optimize);
+
+  async function optimize() {
+    error = ''; result = null;
+    document.querySelectorAll('[data-id]').forEach(el => {
+      const id = parseInt(el.dataset.id);
+      deliveries = deliveries.map(d => d.id === id ? { ...d, address: el.value } : d);
+    });
+
+    const filled = deliveries.map((d, i) => ({ ...d, label: `Entrega ${i+1}` })).filter(d => d.address.trim());
+    if (!filled.length) { error = 'Informe pelo menos um endereço de entrega.'; render(); return; }
+
+    loading = true; progress = 'Localizando a loja...'; render();
+
+    try {
+      const storeGeo = await geocode(STORE_ADDRESS);
+      if (!storeGeo) { error = 'Não foi possível localizar o endereço da loja. Tente novamente em instantes.'; loading = false; render(); return; }
+      await sleep(1200);
+
+      const points = [];
+      for (let i = 0; i < filled.length; i++) {
+        progress = `Localizando ${filled[i].label}...`; render();
+        const geo = await geocode(`${filled[i].address}, ${STORE_CITY}`);
+        if (!geo) { error = `Endereço não encontrado: "${filled[i].address}".`; loading = false; render(); return; }
+        points.push({ ...geo, label: filled[i].label, address: filled[i].address });
+        if (i < filled.length - 1) await sleep(1200);
+      }
+
+      progress = 'Calculando melhor rota...'; render();
+      const { route, distBack, totalDist } = routeWithFixedFirstStop(storeGeo, points);
+      const stops = [STORE_ADDRESS, ...route.map(p => `${p.address}, ${STORE_CITY}`), STORE_ADDRESS];
+      const mapsUrl = 'https://www.google.com/maps/dir/' + stops.map(encodeURIComponent).join('/');
+
+      result = { storeAddress: STORE_ADDRESS, route, distBack, totalDist, mapsUrl };
+    } catch(e) {
+      error = 'Erro ao calcular rota. Verifique sua conexão e tente novamente.';
+    }
+
+    loading = false; progress = ''; render();
+  }
+
+  render();
+  renderInstallBanner();
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+</script>
+</body>
+</html>
