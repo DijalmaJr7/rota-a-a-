@@ -446,8 +446,10 @@
 
       progress = 'Calculando melhor rota...'; render();
       const { route, distBack, totalDist } = routeWithFixedFirstStop(storeGeo, points);
-      const stops = [STORE_ADDRESS, ...route.map(p => `${p.address}, ${STORE_CITY}`), STORE_ADDRESS];
-      const mapsUrl = 'https://www.google.com/maps/dir/' + stops.map(encodeURIComponent).join('/');
+      const origin = encodeURIComponent(STORE_ADDRESS);
+      const destination = encodeURIComponent(STORE_ADDRESS);
+      const waypoints = route.map(p => encodeURIComponent(`${p.address}, ${STORE_CITY}`)).join('|');
+      const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${destination}&waypoints=${waypoints}&travelmode=driving`;
 
       result = { storeAddress: STORE_ADDRESS, route, distBack, totalDist, mapsUrl };
     } catch(e) {
